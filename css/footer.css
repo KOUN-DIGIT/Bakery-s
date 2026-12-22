@@ -109,7 +109,6 @@ footer [id$="_r_comp-mkbhemr9"] {
   border-top: 1px solid rgba(66, 42, 34, .18);
   font-size: 14px;
 }
-.bk-foot__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .bk-foot__bar a { font-size: 14px; }
 
 @media (max-width: 1023px) {
