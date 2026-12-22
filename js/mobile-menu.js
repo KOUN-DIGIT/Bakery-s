@@ -9,7 +9,7 @@
   dialog.innerHTML =
     '<div class="bk-mobile-menu__panel">' +
       '<div class="bk-mobile-menu__top">' +
-        '<p class="bk-mobile-menu__brand">Bakery’s</p>' +
+        '<p class="bk-mobile-menu__brand"><img src="img/logo-bakerys.png" alt="" width="48" height="48">Bakery’s</p>' +
         '<button class="bk-mobile-menu__close" type="button" aria-label="Fermer le menu">×</button>' +
       '</div>' +
       '<nav class="bk-mobile-menu__links" aria-label="Menu principal">' +
