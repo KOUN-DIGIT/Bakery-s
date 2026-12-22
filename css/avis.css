@@ -1,8 +1,8 @@
 /* Bakery's : section « L'avis du quartier » de index.html.
-   Les vraies captures d'avis clients se suivent dans 5 cartes :
+   Les vraies captures d'avis clients se suivent dans 8 cartes :
    - cartes 1 à 3 (crème, jaune, brune) : cartes Wix d'origine, qui gardent
      leur couleur, leurs coins et leur entrée au défilement ;
-   - cartes 4 et 5 (crème) : ajoutées à la suite, sur le même modèle. */
+   - cartes 4 à 8 (crème) : ajoutées à la suite, sur le même modèle. */
 
 .bk-avis__img {
   grid-area: 1 / 1 / 3 / 2;
@@ -31,6 +31,9 @@
                  max(0.5px, 0.0125 * (var(--scaling-factor) - var(--scrollbar-width)));
 }
 .bk-avis__carte--mina { grid-area: 5 / 1 / 6 / 2; }
+.bk-avis__carte--twins { grid-area: 6 / 2 / 7 / 3; }
+.bk-avis__carte--avis { grid-area: 7 / 1 / 8 / 2; }
+.bk-avis__carte--mireille { grid-area: 8 / 2 / 9 / 3; }
 
 /* entrée au défilement, comme les cartes Wix (400, 300, 200 px : ici 100 px) */
 @keyframes bk-avis-entree {
@@ -55,4 +58,7 @@
     border-radius: 0;
   }
   .bk-avis__carte--mina { grid-area: 6 / 1 / 7 / 2; }
+  .bk-avis__carte--twins { grid-area: 7 / 1 / 8 / 2; }
+  .bk-avis__carte--avis { grid-area: 8 / 1 / 9 / 2; }
+  .bk-avis__carte--mireille { grid-area: 9 / 1 / 10 / 2; }
 }
