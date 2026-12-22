@@ -1,3 +1,14 @@
+html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 .bk-mobile-menu {
   position: fixed;
   inset: 0;
