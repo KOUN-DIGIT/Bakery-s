@@ -3,7 +3,7 @@
    on ouvre WhatsApp avec un message prêt à envoyer à Bakery's : le visiteur
    n'a plus qu'à appuyer sur Envoyer, et Bakery's reçoit son numéro. */
 (function () {
-  var BAKERYS_WHATSAPP = '2250702575532'; // 07 02 57 55 32, indicatif Côte d'Ivoire
+  var BAKERYS_WHATSAPP = '2250103561604'; // +225 01 03 56 16 04
 
   var input = document.querySelector('footer form input[type="tel"]');
   if (!input) return;
