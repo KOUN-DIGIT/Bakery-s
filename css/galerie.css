@@ -1,0 +1,53 @@
+/* Bakery's : galerie défilante de index.html.
+   Certaines cases font défiler plusieurs photos, chacune 1 s à l'écran,
+   une seule case à la fois (choisie par js/galerie-defile.js).
+   Les photos ajoutées (.bk-defile) sont posées sur la photo de la case et
+   apparaissent / disparaissent en fondu (0,2 s). Dans le HTML :
+     <img class="bk-defile bk-defile--N" style="--bk-rang:R" src="…" alt="" aria-hidden="true">
+   - N = nombre total de photos de la case (photo d'origine comprise) : 2, 3 ou 4 ;
+   - R = rang de la photo ajoutée (1, 2, 3…) : elle apparaît après R secondes.
+   Aujourd'hui : les 3 cases font défiler 4 photos chacune.
+   Avec « Réduire les animations », seule la photo d'origine s'affiche. */
+
+.wixui-gallery__image:has(.bk-defile) { position: relative; }
+
+.bk-defile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Une photo ajoutée est visible 1 s par cycle (cycle = N secondes). */
+@keyframes bk-defile-2 { 0% { opacity: 0; } 10%   { opacity: 1; } 50%     { opacity: 1; } 60% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes bk-defile-3 { 0% { opacity: 0; } 6.67% { opacity: 1; } 33.33%  { opacity: 1; } 40% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes bk-defile-4 { 0% { opacity: 0; } 5%    { opacity: 1; } 25%     { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 0; } }
+
+/* Les photos ne défilent que dans la case active (.bk-actif, posée par
+   js/galerie-defile.js) : sous le curseur avec une souris ; sur mobile, la
+   case visible dans la galerie ou celle qu'on touche. La 1re photo ajoutée
+   apparaît tout de suite, la photo d'origine revient en dernier. Case
+   inactive : retour à la photo d'origine. Une seule case bouge à la fois. */
+@media (prefers-reduced-motion: no-preference) {
+  .wixui-gallery__item.bk-actif .bk-defile--2 { animation: bk-defile-2 2s linear infinite; }
+  .wixui-gallery__item.bk-actif .bk-defile--3 { animation: bk-defile-3 3s linear infinite; }
+  .wixui-gallery__item.bk-actif .bk-defile--4 { animation: bk-defile-4 4s linear infinite; }
+  /* après les lignes ci-dessus : chaque photo attend son tour */
+  .wixui-gallery__item.bk-actif .bk-defile { animation-delay: calc((var(--bk-rang, 1) - 1) * 1s); }
+}
+
+/* La galerie n'a plus que 3 cases : sur ordinateur, elles se partagent toute
+   la largeur (sinon une bande vide reste à droite). Même hauteur qu'avant,
+   photos recadrées au centre. Sous 1024 px, la galerie défile comme avant. */
+@media screen and (min-width: 1024px) {
+  #comp-mkdxy49l .scroller > .wixui-gallery__container { width: 100%; }
+  #comp-mkdxy49l .scroller > .wixui-gallery__container > .wixui-gallery__item { flex: 1 1 0; width: auto; }
+  #comp-mkdxy49l .scroller > .wixui-gallery__container > .wixui-gallery__item :is(.wixui-gallery__content, .wixui-gallery__media, .wow-image-container) {
+    width: 100%;
+    aspect-ratio: auto;
+  }
+}
