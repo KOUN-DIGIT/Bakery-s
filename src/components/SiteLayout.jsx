@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCart } from './CartContext.jsx';
 
 const links = [
@@ -35,7 +35,28 @@ export function Header() {
 
 export function AddToCartButton({ product, className = '' }) {
   const { addItem } = useCart();
-  return <button className={`add-to-cart ${className}`} type="button" onClick={() => addItem(product)} aria-label={`Ajouter ${product.name} au panier`}>Ajouter <span aria-hidden="true">+</span></button>;
+  const [added, setAdded] = useState(false);
+  const [animationId, setAnimationId] = useState(0);
+  const timeoutRef = useRef(null);
+
+  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+
+  function handleAdd() {
+    addItem(product);
+    setAdded(true);
+    setAnimationId((id) => id + 1);
+    window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setAdded(false), 1250);
+  }
+
+  return (
+    <button className={`add-to-cart${added ? ' is-added' : ''} ${className}`} type="button" onClick={handleAdd} aria-label={added ? `${product.name} ajouté au panier` : `Ajouter ${product.name} au panier`}>
+      <span className="add-cart-label">{added ? 'Ajouté au panier' : 'Ajouter'}</span>
+      <span className="add-cart-mark" aria-hidden="true">{added ? '✓' : '+'}</span>
+      {added && <span key={animationId} className="coffee-feedback" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path className="coffee-steam" d="M11 10c-2-2 2-3 0-6M17 10c-2-2 2-3 0-6" /><path className="coffee-cup" d="M7 12h17v10a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z" /><path className="coffee-handle" d="M24 15h2a4 4 0 0 1 0 8h-3" /><path className="coffee-drink" d="M9 16h13" /></svg></span>}
+      <span className="sr-only" aria-live="polite">{added ? `${product.name} ajouté au panier.` : ''}</span>
+    </button>
+  );
 }
 
 export function Footer() {
