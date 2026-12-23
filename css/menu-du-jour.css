@@ -1,0 +1,26 @@
+/* Bakery's : bloc « Menu du jour » de index.html.
+   Les prix sont en FCFA (« 8 500 FCFA ») : la colonne des prix du modèle Wix
+   était faite pour « 5,50$ » et coupait le prix en deux. On l'élargit vers la
+   gauche (son bord droit ne bouge pas) et on raccourcit un peu la colonne
+   des noms pour qu'elles ne se touchent pas. */
+
+/* noms des plats */
+#comp-mkdu0oj6, #comp-mkdu0oiw, #comp-mkdu0oii, #comp-mkdu0oi7, #comp-mkdu0ohu {
+  width: 55% !important;
+}
+/* prix */
+#comp-mkdugqrd, #comp-mkduh1x3, #comp-mkduh9ru, #comp-mkduit7i, #comp-mkduj8k4 {
+  width: 26% !important;
+  margin-left: 65% !important;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 1023px) {
+  #comp-mkdu0oj6, #comp-mkdu0oiw, #comp-mkdu0oii, #comp-mkdu0oi7, #comp-mkdu0ohu {
+    width: 49% !important;
+  }
+  #comp-mkdugqrd, #comp-mkduh1x3, #comp-mkduh9ru, #comp-mkduit7i, #comp-mkduj8k4 {
+    width: 27.5% !important;
+    margin-left: 61.5% !important;
+  }
+}
