@@ -1,5 +1,16 @@
 export const menuSections = [
   {
+    id: 'petit-dejeuner-king', title: 'Le petit-déj du King',
+    intro: 'Salé, sucré, toujours King. Servi tous les jours, du matin au soir, aux 2 Plateaux Aghien.',
+    items: [
+      ['Menu Vallon', 'Un petit-déjeuner généreux, servi avec les incontournables de Bakery’s.', '8500'],
+      ['Alloco œuf', 'Alloco et œuf, le duo qui met Abidjan à table.', '2000'],
+      ['Menu 225 · bouillie de mil', 'Bouillie de mil pour commencer la journée tout en douceur.', '3000'],
+      ['Double Croq Madame', 'Deux croques gratinés, généreux et gourmands.', '5000'],
+      ['Crêpe Nutella', 'Une crêpe moelleuse garnie de Nutella.', '3000'],
+    ],
+  },
+  {
     id: 'viennoiseries', title: 'Viennoiseries & feuilletés',
     intro: 'Nos classiques, feuilletés à la main en trois jours, pour une saveur et une texture d’exception.',
     items: [
@@ -41,14 +52,23 @@ export const menuSections = [
 ];
 
 export const featured = [
-  { id: 'croissant-pur-beurre', name: 'Croissant pur beurre', price: 550, image: 'menu1.jpg', alt: 'Viennoiseries dorées tout juste sorties du four' },
-  { id: 'pain-levain', name: 'Pain au levain classique', price: 950, image: 'MENU16.png', alt: 'Pain artisanal Bakery’s' },
-  { id: 'cheesecake-basque', name: 'Cheesecake basque', price: 900, image: 'MENU28.png', alt: 'Gourmandise préparée chez Bakery’s' },
-  { id: 'the-infuse', name: 'Thé tout juste infusé', price: 400, image: 'MENU5.png', alt: 'Petit-déjeuner servi chez Bakery’s' },
+  { id: 'menu-vallon', name: 'Menu Vallon', price: 8500, image: 'petit-dej-plateau.jpg', alt: 'Petit-déjeuner Bakery’s servi sur plateau avec omelette, pain, cake et café' },
+  { id: 'alloco-oeuf', name: 'Alloco œuf', price: 2000, image: 'petit-dej-alloco.jpg', alt: 'Alloco et œuf servis chez Bakery’s' },
+  { id: 'menu-225', name: 'Menu 225 · bouillie de mil', price: 3000, image: 'harouna-box.jpg', alt: 'Menu 225 Bakery’s avec bouillie de mil' },
+  { id: 'double-croq-madame', name: 'Double Croq Madame', price: 5000, image: 'croque-frites.jpg', alt: 'Croque Madame et frites Bakery’s' },
+  { id: 'crepe-nutella', name: 'Crêpe Nutella', price: 3000, image: 'crepes-riz.jpg', alt: 'Crêpes préparées chez Bakery’s' },
 ];
 
 const productPhotos = ['MENU1.png', 'MENU5.png', 'MENU16.png', 'MENU22.png', 'MENU28.png', 'MENU35.png', 'MENU44.png', 'MENU50.png'];
+const photosBySection = {
+  'petit-dejeuner-king': ['petit-dej-plateau.jpg', 'petit-dej-alloco.jpg', 'harouna-box.jpg', 'croque-frites.jpg', 'crepes-riz.jpg'],
+};
 const stableProductIds = {
+  'petit-dejeuner-king-0': 'menu-vallon',
+  'petit-dejeuner-king-1': 'alloco-oeuf',
+  'petit-dejeuner-king-2': 'menu-225',
+  'petit-dejeuner-king-3': 'double-croq-madame',
+  'petit-dejeuner-king-4': 'crepe-nutella',
   'viennoiseries-0': 'croissant-pur-beurre',
   'gourmandises-0': 'cheesecake-basque',
   'pains-0': 'pain-levain',
@@ -62,5 +82,5 @@ export const products = menuSections.flatMap((section) => section.items.map(([na
   name,
   description,
   price: Number(price),
-  image: productPhotos[(index + menuSections.indexOf(section)) % productPhotos.length],
+  image: photosBySection[section.id]?.[index] || productPhotos[(index + menuSections.indexOf(section)) % productPhotos.length],
 })));

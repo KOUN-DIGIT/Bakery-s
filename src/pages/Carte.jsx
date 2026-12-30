@@ -2,7 +2,7 @@ import SiteLayout, { AddToCartButton } from '../components/SiteLayout.jsx';
 import { formatPrice } from '../components/CartContext.jsx';
 import { menuSections, products } from '../data/menu.js';
 
-const menuPhotos = ['MENU1.png', 'MENU5.png', 'MENU16.png', 'MENU22.png', 'MENU28.png', 'MENU35.png', 'MENU44.png', 'MENU50.png'];
+const menuPhotos = ['petit-dej-plateau.jpg', 'petit-dej-alloco.jpg', 'petit-dej-omelette.jpg', 'harouna-box.jpg', 'croque-frites.jpg', 'crepes-riz.jpg', 'frappe-oreo.jpg', 'baguette-cake-jus.jpg'];
 
 export default function Carte() {
   return (

@@ -1,7 +1,15 @@
 import SiteLayout from '../components/SiteLayout.jsx';
 import PhotoGallery from '../components/PhotoGallery.jsx';
 
-const gallery = [11, 12, 9, 5, 3, 10, 14].map((id) => ({ src: `/img/${id}.png`, alt: `Bakery’s en images, photo ${id}` }));
+const gallery = [
+  { src: '/img/salle-le-king.jpg', alt: 'Le néon Le King du petit déjeuner au-dessus des banquettes Bakery’s' },
+  { src: '/img/salle-comptoir.jpg', alt: 'Le comptoir et la vitrine à viennoiseries Bakery’s' },
+  { src: '/img/salle-rotin.jpg', alt: 'Les fauteuils en rotin dans la salle Bakery’s' },
+  { src: '/img/salle-banquettes-roses.jpg', alt: 'Les banquettes roses de Bakery’s' },
+  { src: '/img/petit-dej-plateau.jpg', alt: 'Un petit-déjeuner Bakery’s servi sur plateau' },
+  { src: '/img/petit-dej-omelette.jpg', alt: 'Une formule omelette avec pain, muffin et jus' },
+  { src: '/img/buffet-traiteur.jpg', alt: 'Un buffet traiteur préparé par Bakery’s' },
+];
 
 export default function Histoire() {
   return (

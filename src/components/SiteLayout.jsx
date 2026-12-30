@@ -100,7 +100,7 @@ export function Footer() {
           <p className="form-status" id="newsletter-status" role="status">{newsletterError || (subscribed ? 'Merci ! Envoyez le message WhatsApp qui vient de s’ouvrir pour confirmer votre inscription.' : '')}</p>
         </form>
       </div>
-      <div className="footer-bottom"><span>© 2026 Bakery’s · Abidjan</span><nav className="footer-legal" aria-label="Informations légales"><a href="https://djafarouabdoou.wixsite.com/my-site/politique-de-confidentialité" target="_blank" rel="noreferrer">Confidentialité</a><a href="https://djafarouabdoou.wixsite.com/my-site/conditions-dusage" target="_blank" rel="noreferrer">Conditions d’usage</a><a href="https://djafarouabdoou.wixsite.com/my-site/déclaration-daccessibilité" target="_blank" rel="noreferrer">Accessibilité</a></nav><span>Fait avec amour, et un peu de farine.</span></div>
+      <div className="footer-bottom"><span>© 2026 Bakery’s · Abidjan</span><span>Fait avec amour, et un peu de farine.</span></div>
     </footer>
   );
 }

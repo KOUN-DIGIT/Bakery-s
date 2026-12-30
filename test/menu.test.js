@@ -20,6 +20,17 @@ test('les produits vedettes partagent leur identifiant panier avec la carte', ()
   for (const item of featured) assert.ok(products.some((product) => product.id === item.id), `${item.name} n’a pas de produit correspondant`);
 });
 
+test('le menu du jour correspond aux cinq plats et prix Bakery’s en FCFA', () => {
+  const dailyMenu = products.filter((product) => product.sectionId === 'petit-dejeuner-king');
+  assert.deepEqual(dailyMenu.map(({ name, price }) => [name, price]), [
+    ['Menu Vallon', 8500],
+    ['Alloco œuf', 2000],
+    ['Menu 225 · bouillie de mil', 3000],
+    ['Double Croq Madame', 5000],
+    ['Crêpe Nutella', 3000],
+  ]);
+});
+
 test('le total s’affiche en francs CFA sans décimales', () => {
   assert.equal(formatPrice(1500), '1 500 F CFA');
 });

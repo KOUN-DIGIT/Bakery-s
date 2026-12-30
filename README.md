@@ -1,6 +1,6 @@
 # Bakery’s — React
 
-Site multipage React pour Bakery’s. Les quatre pages, leur contenu et leurs interactions sont des composants React. Le panier persistant permet de choisir les produits et quantités ; la commande validée ouvre WhatsApp avec son récapitulatif, le total et les coordonnées de retrait.
+Site multipage React pour Bakery’s. Les quatre pages, leur contenu et leurs interactions sont des composants React. Le menu du jour présente les plats et tarifs en FCFA. Le panier persistant permet de choisir les produits et quantités ; la commande validée ouvre WhatsApp avec son récapitulatif, le total et les coordonnées de retrait.
 
 ## Démarrage
 
